@@ -90,19 +90,19 @@ fun SportScreen(navController: NavController) {
                         Spacer(modifier = Modifier.height(10.dp))
 
                         // Texte amélioré pour le match 1
-                        MatchRow(matchInfo = "GET 56 - 48 ENI", details = "Terrain volley")
+                        MatchRow(matchInfo = "MP1 56 - 48 LP3", details = "Terrain volley")
                         Spacer(modifier = Modifier.height(8.dp))
                         // Match 2
-                        MatchRow(matchInfo = "GET 62 - 60 IST", details = "Terrain volley")
+                        MatchRow(matchInfo = "M2 62 - 60 L3", details = "Terrain volley")
 
                         Spacer(modifier = Modifier.height(20.dp))
                         SportSectionHeader(title = "📅 Prochains matchs")
                         Spacer(modifier = Modifier.height(10.dp))
 
                         // Matchs à venir améliorés
-                        MatchRow(matchInfo = "GET vs ENS", details = "10 Juin • Terrain volley")
+                        MatchRow(matchInfo = "MP1 vs LP2", details = "10 Juin • Terrain volley")
                         Spacer(modifier = Modifier.height(8.dp))
-                        MatchRow(matchInfo = "GET vs Polytech", details = "15 Juin • Terrain volley")
+                        MatchRow(matchInfo = "M1 vs L1", details = "15 Juin • Terrain volley")
                     }
                 }
 
@@ -122,17 +122,17 @@ fun SportScreen(navController: NavController) {
                         SportSectionHeader(title = "📊 Derniers résultats")
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        MatchRow(matchInfo = "GET 2 - 1 ENI", details = "Terrain 7")
+                        MatchRow(matchInfo = "MP1 2 - 1 L3", details = "Terrain 7")
                         Spacer(modifier = Modifier.height(8.dp))
-                        MatchRow(matchInfo = "GET 1 - 1 IST", details = "Terrain 7")
+                        MatchRow(matchInfo = "M1 1 - 1 LP1", details = "Terrain 7")
 
                         Spacer(modifier = Modifier.height(20.dp))
                         SportSectionHeader(title = "📅 Prochains matchs")
                         Spacer(modifier = Modifier.height(10.dp))
 
-                        MatchRow(matchInfo = "GET vs ENS", details = "12 Juin • Terrain 7")
+                        MatchRow(matchInfo = "MP2 vs L2", details = "12 Juin • Terrain 7")
                         Spacer(modifier = Modifier.height(8.dp))
-                        MatchRow(matchInfo = "GET vs Polytech", details = "18 Juin • Terrain 7")
+                        MatchRow(matchInfo = "L1 vs LP2", details = "18 Juin • Terrain 7")
                     }
                 }
             }

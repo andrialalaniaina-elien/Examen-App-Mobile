@@ -4,16 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.navigation.compose.*
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.apptco.screens.*
 import com.example.apptco.ui.theme.AppTCOTheme
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         setContent {
+
             AppTCOTheme {
 
                 val navController = rememberNavController()
@@ -23,10 +27,12 @@ class MainActivity : ComponentActivity() {
                     startDestination = "home"
                 ) {
 
+                    // ===== Accueil =====
                     composable("home") {
                         HomeScreen(navController)
                     }
 
+                    // ===== Sports =====
                     composable("sport") {
                         SportScreen(navController)
                     }
@@ -39,16 +45,34 @@ class MainActivity : ComponentActivity() {
                         FootballScreen()
                     }
 
+                    // ===== Excursion =====
                     composable("excursion") {
                         ExcursionScreen()
                     }
 
+                    // ===== Semaine Télécom =====
                     composable("semaine_telecom") {
-                        SemaineTelecommunicationScreen()
+                        SemaineTelecommunicationScreen(navController)
                     }
 
+                    // ===== Activités pédagogiques =====
                     composable("pedagogique") {
                         PedagogiqueScreen()
+                    }
+
+                    // ===== Jour 1 =====
+                    composable("conference") {
+                        ConferenceScreen()
+                    }
+
+                    // ===== Jour 2 =====
+                    composable("miniprojet") {
+                        MiniProjetScreen()
+                    }
+
+                    // ===== Jour 4 =====
+                    composable("reception") {
+                        ReceptionScreen()
                     }
                 }
             }

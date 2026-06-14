@@ -18,10 +18,12 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.compose.foundation.clickable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SemaineTelecommunicationScreen() {
+fun SemaineTelecommunicationScreen(navController: NavController) {
 
     // --- HARMONISATION DE LA BARRE D'ÉTAT SANS DOUBLONS ---
     val view = LocalView.current
@@ -157,10 +159,31 @@ fun SemaineTelecommunicationScreen() {
                         Card(
                             modifier = Modifier
                                 .weight(1f)
-                                .padding(bottom = 16.dp),
+                                .padding(bottom = 16.dp)
+                                .clickable {
+
+                                    when (item.title) {
+
+                                        "Conférence" -> {
+                                            navController.navigate("conference")
+                                        }
+
+                                        "Mini-projets" -> {
+                                            navController.navigate("miniprojet")
+                                        }
+
+                                        "Grande Réception" -> {
+                                            navController.navigate("reception")
+                                        }
+                                    }
+                                },
                             shape = RoundedCornerShape(18.dp),
-                            colors = CardDefaults.cardColors(containerColor = CardWhite),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                            colors = CardDefaults.cardColors(
+                                containerColor = CardWhite
+                            ),
+                            elevation = CardDefaults.cardElevation(
+                                defaultElevation = 1.dp
+                            )
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
                                 // Titre de l'activité du jour
